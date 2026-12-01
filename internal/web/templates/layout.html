@@ -7,6 +7,9 @@
 <meta name="htmx-config" content='{"historyCacheSize":0,"refreshOnHistoryMiss":true}'>
 <title>{{.Title}} — KryoState</title>
 <script>/* theme: apply a stored choice before the first paint, so the page never flashes the other one */try{var t=localStorage.getItem("kryostate-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/app.css">
 <script src="/static/htmx.min.js" defer></script>
 <script src="/static/sse.js" defer></script>
@@ -16,7 +19,7 @@
 <body hx-indicator="#spinner">
 <a class="skip-link" href="#main">Skip to content</a>
 <nav class="nav">
-  <a class="nav__brand" href="/">KryoState</a>
+  <a class="nav__brand" href="/"><b>Kryo</b>State</a>
   <a href="/" {{if eq .Nav "home"}}aria-current="page"{{end}} hx-get="/" hx-target="#main" hx-push-url="true">Overview</a>
   <a href="/hosts" {{if eq .Nav "hosts"}}aria-current="page"{{end}} hx-get="/hosts" hx-target="#main" hx-push-url="true">Inventory</a>
   <a href="/stacks" {{if eq .Nav "stacks"}}aria-current="page"{{end}} hx-get="/stacks" hx-target="#main" hx-push-url="true">Stacks</a>

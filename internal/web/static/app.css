@@ -14,16 +14,16 @@
   color-scheme: dark;
 
   /* surfaces */
-  --bg: #0b0d10;
-  --bg-raised: #14171c;      /* solid table/panel surface, never translucent */
-  --bg-inset: #0e1114;
-  --field-bg: #0e1114;      /* text inputs, selects */
+  --bg: #0c0e12;
+  --bg-raised: #13161c;      /* solid table/panel surface, never translucent */
+  --bg-inset: #0a0c10;
+  --field-bg: #0a0c10;      /* text inputs, selects */
   --field-border: var(--border);
-  --glass: rgb(20 23 28 / 0.72);
-  --hairline: rgb(255 255 255 / 0.08);
-  --hairline-soft: rgb(255 255 255 / 0.04);
-  --border: rgb(255 255 255 / 0.12);
-  --table-head-bg: #1a1e24;  /* solid: a translucent sticky header is unreadable */
+  --glass: rgb(19 22 28 / 0.88);
+  --hairline: #242a35;
+  --hairline-soft: #1c2029;
+  --border: #2f3644;
+  --table-head-bg: #181c24;  /* solid: a translucent sticky header is unreadable */
   --row-stripe: rgb(255 255 255 / 0.025);
   --row-hover: rgb(255 255 255 / 0.06);
   --hover-soft: rgb(255 255 255 / 0.05);
@@ -32,32 +32,32 @@
   --backdrop: rgb(0 0 0 / 0.58);
 
   /* text */
-  --text: #e8eaed;
-  --text-dim: #9aa3ad;
+  --text: #d6dae2;
+  --text-dim: #939baa;
   --text-faint: #7f8892;  /* AA (4.5:1) on every surface */
 
   /* accent and status */
-  --accent: #6aa7e8;
-  --accent-strong: #8ec1f5;
-  --on-accent: #0b1420;      /* text on an accent fill */
-  --ok: #58b07a;
-  --warn: #d8a13f;
-  --bad: #d96b6b;
-  --focus: #9ecbff;
-  --bad-tint: rgb(217 107 107 / 0.15);
+  --accent: #4cc2a8;
+  --accent-strong: #74d6c0;
+  --on-accent: #0c0e12;      /* text on an accent fill */
+  --ok: #8bc37a;
+  --warn: #d8a657;
+  --bad: #e06c75;
+  --focus: #74d6c0;
+  --bad-tint: rgb(224 108 117 / 0.15);
   --bad-stripe: #8f3f3f;     /* second stripe of a failed segment */
-  --warn-tint: rgb(216 161 63 / 0.06);
-  --warn-edge: rgb(216 161 63 / 0.35);
-  --timeline-fill: rgb(106 167 232 / 0.55);
+  --warn-tint: rgb(216 166 87 / 0.06);
+  --warn-edge: rgb(216 166 87 / 0.35);
+  --timeline-fill: rgb(76 194 168 / 0.55);
 
   /* chips: background, text, border */
-  --chip-collector-bg: rgb(88 176 122 / 0.16);
-  --chip-collector-fg: #8fd3ab;
-  --chip-collector-bd: rgb(88 176 122 / 0.45);
-  --chip-document-bg: rgb(106 167 232 / 0.14);
-  --chip-document-fg: #a9c9ef;
-  --chip-document-bd: rgb(106 167 232 / 0.4);
-  --chip-changed-bd: rgb(106 167 232 / 0.45);
+  --chip-collector-bg: rgb(76 194 168 / 0.14);
+  --chip-collector-fg: #7fd8c3;
+  --chip-collector-bd: rgb(76 194 168 / 0.4);
+  --chip-document-bg: rgb(106 163 224 / 0.14);
+  --chip-document-fg: #a6c6ec;
+  --chip-document-bd: rgb(106 163 224 / 0.4);
+  --chip-changed-bd: rgb(76 194 168 / 0.45);
   --chip-human-bg: rgb(190 150 220 / 0.14);
   --chip-human-fg: #cfb3e3;
   --chip-human-bd: rgb(190 150 220 / 0.4);
@@ -291,10 +291,12 @@
   --t-fast: 120ms ease;
   --t-med: 200ms ease;
 
-  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
-    Arial, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas,
-    "Liberation Mono", monospace;
+  /* KryoDocs type: Inter, JetBrains Mono, Space Grotesk; system fonts when offline */
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", "SF Mono",
+    Menlo, Consolas, "Liberation Mono", monospace;
+  --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
 
   --nav-h: 3.25rem;
 }
@@ -1801,3 +1803,25 @@ code, pre, kbd, samp, .mono, input.mono, textarea.mono { font-variant-ligatures:
 .notice--disabled form { display: inline; }
 tr.row--disabled td.host a { color: var(--text-dim); }
 .danger-zone { border-color: var(--bad); }
+
+/* ---------- KryoDocs look ----------
+   Matches the KryoDocs sites: mono nav with the accent on the current page,
+   Space Grotesk headings, solid panels with a hairline, mono table heads. */
+
+.nav { gap: var(--s-5); background: var(--glass); }
+.nav__brand { font-family: var(--font-mono); font-weight: 600; letter-spacing: 0; }
+.nav__brand b { color: var(--accent); font-weight: 600; }
+.nav a:not(.nav__brand) { font-family: var(--font-mono); font-size: 0.78rem; }
+.nav a[aria-current="page"]:not(.nav__brand) { color: var(--accent); }
+.nav__theme { font-family: var(--font-mono); font-size: 0.75rem; }
+
+h1, h2 { font-family: var(--font-head); letter-spacing: -0.01em; }
+h1 { font-size: 1.6rem; font-weight: 700; }
+h2 { font-size: 1.15rem; }
+h3 { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); }
+
+.card { background: var(--bg-raised); border-color: var(--hairline); border-radius: 12px; }
+
+thead th { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-faint); }
+
+.chip { font-family: var(--font-mono); }
